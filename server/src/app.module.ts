@@ -6,7 +6,7 @@ import { loggerOptions } from './configuration/logger.options.js';
 import { MastraConfigModule } from './configuration/mastra.module.js';
 import { StaticServeConfigModule } from './configuration/static-serve.module.js';
 import { ThrottleConfigModule } from './configuration/throttle.module.js';
-import { EmbeddingsModule } from './embeddings/embeddings.module.js';
+import { SemanticCacheModule } from './semantic-cache/semantic-cache.module.js';
 import { validationSchema } from './env.validation.js';
 import { EventsModule } from './events/events.module.js';
 import { HealthController } from './health/health.controller.js';
@@ -21,7 +21,7 @@ import { HealthController } from './health/health.controller.js';
     CacheConfigModule,
     StaticServeConfigModule,
     ThrottleConfigModule,
-    EmbeddingsModule,
+    SemanticCacheModule,
     // these must stay last: Mastra registers a catch-all @All('*') controller,
     // so it would shadow the routes of any module listed after it
     EventsModule,

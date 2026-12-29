@@ -1,6 +1,5 @@
 import { pipeline } from '@huggingface/transformers';
 import { Test } from '@nestjs/testing';
-import { EmbeddingsModule } from './embeddings.module.js';
 import { EmbeddingsService } from './embeddings.service.js';
 
 // the real pipeline downloads a model, so it is replaced at the boundary
@@ -28,7 +27,7 @@ describe('EmbeddingsService', () => {
     vi.clearAllMocks();
     vi.mocked(pipeline).mockResolvedValue(extractor as never);
     const moduleRef = await Test.createTestingModule({
-      imports: [EmbeddingsModule],
+      providers: [EmbeddingsService],
     }).compile();
     await moduleRef.init();
     service = moduleRef.get(EmbeddingsService);
