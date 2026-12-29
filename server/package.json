@@ -19,6 +19,7 @@
     "test:ui": "vitest --ui"
   },
   "dependencies": {
+    "@ai-sdk/typesafe-ai": "^3.0.59",
     "@huggingface/transformers": "^4.4.0",
     "@keyv/redis": "^5.1.6",
     "@mastra/core": "^1.91.0",
