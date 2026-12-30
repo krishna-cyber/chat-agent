@@ -7,6 +7,7 @@ const env = (overrides: Record<string, unknown> = {}) => ({
   CLOUDFLARE_ACCOUNT_ID: 'account',
   CLOUDFLARE_API_KEY: 'cf-key',
   OPENAI_API_KEY: 'sk-test',
+  OPENROUTER_API_KEY: 'or-key',
   ...overrides,
 });
 
@@ -35,6 +36,7 @@ describe('validationSchema', () => {
     'CLOUDFLARE_ACCOUNT_ID',
     'CLOUDFLARE_API_KEY',
     'OPENAI_API_KEY',
+    'OPENROUTER_API_KEY',
   ])('rejects a missing %s', (name) => {
     const result = validationSchema.safeParse(env({ [name]: undefined }));
     expect(result.error?.issues[0].path).toEqual([name]);

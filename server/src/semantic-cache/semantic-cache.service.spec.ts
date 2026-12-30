@@ -1,4 +1,5 @@
 import { CACHE_MANAGER } from '@nestjs/cache-manager';
+import { Logger } from '@nestjs/common';
 import { Test } from '@nestjs/testing';
 import { EmbeddingsService } from './embeddings.service.js';
 import { SemanticCacheService } from './semantic-cache.service.js';
@@ -38,6 +39,20 @@ describe('SemanticCacheService', () => {
       ],
     }).compile();
     service = moduleRef.get(SemanticCacheService);
+  });
+
+  it.each([
+    ['lookup', 'Cache lookup failed', () => service.lookup('question')],
+    ['store', 'Cache store failed', () => service.store('question', 'a')],
+  ])('logs a failed %s with the error as a field', async (_, message, run) => {
+    const log = vi.spyOn(Logger.prototype, 'warn');
+    const error = new Error('down');
+    getClient.mockRejectedValue(error);
+
+    await run();
+
+    expect(log).toHaveBeenCalledWith({ err: error }, message);
+    log.mockRestore();
   });
 
   describe('lookup', () => {

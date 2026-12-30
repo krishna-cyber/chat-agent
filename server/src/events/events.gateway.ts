@@ -48,7 +48,10 @@ export class EventsGateway {
     const id = randomUUID();
     const parsed = clientMessageDto.safeParse(data);
     if (!parsed.success) {
-      client.emit('chat:error', { id, message: parsed.error.issues[0].message });
+      client.emit('chat:error', {
+        id,
+        message: parsed.error.issues[0].message,
+      });
       return;
     }
 
@@ -74,7 +77,11 @@ export class EventsGateway {
       if (stream.error) throw stream.error;
       client.emit('chat:end', { id });
     } catch (error) {
-      this.logger.error(`Chat reply ${id} failed: ${String(error)}`);
+      // no conversationId: knowing it is enough to join the conversation
+      this.logger.error(
+        { err: error, replyId: id, visitorId },
+        'Chat reply failed',
+      );
       client.emit('chat:error', { id, message: ASSISTANT_UNAVAILABLE_MESSAGE });
     } finally {
       client.off('disconnect', onDisconnect);
