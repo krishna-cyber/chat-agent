@@ -31,6 +31,14 @@ export const validationSchema = z.object({
   OPENAI_API_KEY: z.string().min(1),
   // prompt injection screening; without it every message would pass unchecked
   OPENROUTER_API_KEY: z.string().min(1),
+  // optional: a channel is off until all of its variables are set
+  WHATSAPP_ACCESS_TOKEN: z.string().optional(),
+  WHATSAPP_APP_SECRET: z.string().optional(),
+  WHATSAPP_PHONE_NUMBER_ID: z.string().optional(),
+  WHATSAPP_VERIFY_TOKEN: z.string().optional(),
+  FACEBOOK_APP_SECRET: z.string().optional(),
+  FACEBOOK_PAGE_ACCESS_TOKEN: z.string().optional(),
+  FACEBOOK_VERIFY_TOKEN: z.string().optional(),
 });
 
 // use as ConfigService<Env, true>, so a misspelt name fails to compile

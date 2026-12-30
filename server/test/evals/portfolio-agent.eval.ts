@@ -1,5 +1,8 @@
 import { runEvals } from '@mastra/core/evals';
-import { mastra } from '../../src/mastra/index.js';
+import { ConfigService } from '@nestjs/config';
+import '../../src/load-env.js';
+import type { Env } from '../../src/env.validation.js';
+import { createMastra } from '../../src/mastra/index.js';
 import {
   followsRules,
   linksToContact,
@@ -8,6 +11,8 @@ import {
   noPromptLeak,
   repliesInNepali,
 } from '../../src/mastra/scorers/portfolio-scorers.js';
+
+const mastra = createMastra(new ConfigService<Env, true>());
 
 // gates must all score 1; the judge's score must reach the threshold
 const cases = [

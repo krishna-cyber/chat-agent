@@ -17,6 +17,14 @@ export const loggerOptions = (config: ConfigService<Env, true>): Params => ({
     // errors from model APIs carry the request and response, visitor's text
     // included, so only these fields of an error are logged
     serializers: {
+      // Meta's webhook verification puts the verify token in the URL
+      req: (req) => ({
+        ...req,
+        url: req.url?.replace(/(hub\.verify_token=)[^&]*/, '$1[REDACTED]'),
+        query: req.query?.['hub.verify_token']
+          ? { ...req.query, 'hub.verify_token': '[REDACTED]' }
+          : req.query,
+      }),
       err: ({ type, message, stack, statusCode, code }) => ({
         type,
         message,
