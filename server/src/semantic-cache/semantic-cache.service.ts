@@ -52,7 +52,7 @@ export class SemanticCacheService {
         ? fields.answer
         : null;
     } catch (error) {
-      this.logger.warn(`Cache lookup failed: ${String(error)}`);
+      this.logger.warn({ err: error }, 'Cache lookup failed');
       return null;
     }
   }
@@ -75,7 +75,7 @@ export class SemanticCacheService {
         .addCommand(['EXPIRE', key, String(TTL_SECONDS)])
         .exec();
     } catch (error) {
-      this.logger.warn(`Cache store failed: ${String(error)}`);
+      this.logger.warn({ err: error }, 'Cache store failed');
     }
   }
 

@@ -14,6 +14,17 @@ export const loggerOptions = (config: ConfigService<Env, true>): Params => ({
       ],
       censor: '[REDACTED]',
     },
+    // errors from model APIs carry the request and response, visitor's text
+    // included, so only these fields of an error are logged
+    serializers: {
+      err: ({ type, message, stack, statusCode, code }) => ({
+        type,
+        message,
+        stack,
+        statusCode,
+        code,
+      }),
+    },
     transport:
       config.get('NODE_ENV', { infer: true }) === 'production'
         ? undefined

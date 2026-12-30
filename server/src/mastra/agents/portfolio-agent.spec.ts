@@ -8,6 +8,14 @@ describe('portfolioAgent', () => {
     ]);
   });
 
+  it('redacts secrets before screening for prompt injection', async () => {
+    const processors = await portfolioAgent.listConfiguredInputProcessors();
+    expect(processors.map(({ id }) => id)).toEqual([
+      'pii-detector',
+      'prompt-injection-detector',
+    ]);
+  });
+
   it('keeps conversation memory', async () => {
     await expect(portfolioAgent.getMemory()).resolves.toBeDefined();
   });

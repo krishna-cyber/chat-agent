@@ -1,3 +1,4 @@
+import { Logger } from '@nestjs/common';
 import { conversationOf, EventsGateway } from './events.gateway.js';
 
 const CONVERSATION = '3f2b8c1a-9d4e-4f6a-8b2c-1e5d7a9c0b3f';
@@ -84,6 +85,21 @@ describe('EventsGateway chat:message', () => {
     await gateway.handleChatMessage({ message: 'hi' }, client as any);
 
     expect(events(client)).toEqual(['chat:start', 'chat:error']);
+  });
+
+  it('logs a failed reply as fields, with the error itself', async () => {
+    const log = vi.spyOn(Logger.prototype, 'error');
+    const error = new Error('429');
+    stream.mockRejectedValue(error);
+    const client = socket();
+
+    await gateway.handleChatMessage({ message: 'hi' }, client as any);
+
+    expect(log).toHaveBeenCalledWith(
+      { err: error, replyId: expect.any(String), visitorId: 'visitor-1' },
+      'Chat reply failed',
+    );
+    log.mockRestore();
   });
 
   it('aborts the agent run when the client disconnects', async () => {

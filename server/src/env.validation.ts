@@ -29,6 +29,8 @@ export const validationSchema = z.object({
   CLOUDFLARE_ACCOUNT_ID: z.string().min(1),
   CLOUDFLARE_API_KEY: z.string().min(1),
   OPENAI_API_KEY: z.string().min(1),
+  // prompt injection screening; without it every message would pass unchecked
+  OPENROUTER_API_KEY: z.string().min(1),
 });
 
 // use as ConfigService<Env, true>, so a misspelt name fails to compile
