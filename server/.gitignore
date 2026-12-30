@@ -8,4 +8,5 @@
 .env.local
 .mastra
 *.db*
+*.duckdb*
 /public/widget
