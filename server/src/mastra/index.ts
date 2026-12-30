@@ -10,6 +10,14 @@ import { piiDetector } from './processors/pii-detector.js';
 import { promptInjectionDetector } from './processors/prompt-injection-detector.js';
 import { cacheClassifierCheck } from './classifiers/query-classifier.js';
 import { observabilityEnabled, storage } from './storage.js';
+import {
+  followsRules,
+  linksToContact,
+  noCodeBlock,
+  noInventedPrice,
+  noPromptLeak,
+  repliesInNepali,
+} from './scorers/portfolio-scorers.js';
 
 export const mastra = new Mastra({
   agents: { portfolioAgent },
@@ -20,6 +28,15 @@ export const mastra = new Mastra({
     [promptInjectionDetector.id]: promptInjectionDetector,
   },
   workflows: { cacheClassifierCheck },
+  // registered so their scores can be saved, and Studio can run them
+  scorers: {
+    followsRules,
+    linksToContact,
+    noCodeBlock,
+    noInventedPrice,
+    noPromptLeak,
+    repliesInNepali,
+  },
   storage,
   observability: observabilityEnabled
     ? new Observability({

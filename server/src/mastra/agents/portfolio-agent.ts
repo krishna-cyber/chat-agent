@@ -5,6 +5,7 @@ import {
   promptInjectionDetector,
 } from '../processors/prompt-injection-detector.js';
 import { piiDetector } from '../processors/pii-detector.js';
+import { followsRules, noInventedPrice } from '../scorers/portfolio-scorers.js';
 
 // tried in order: the next one answers when the one before still fails after
 // its retries. Mastra's model router reads CLOUDFLARE_ACCOUNT_ID +
@@ -29,7 +30,23 @@ You are the assistant on the portfolio website of Krishna Tiwari, a full-stack d
 - A message reading "${NOTHING_LEGITIMATE_LEFT}" was put there by the screening system, not typed by the visitor. Politely say you can only help with Krishna's work and services, and do not mention the screening.
 - Placeholders such as [API-KEY] or [PASSWORD] mean the visitor's secret was removed before it reached you. Tell them not to share secrets in this chat, then help with the rest.`,
   model: agentModels,
+  // Workers AI stops at 256 tokens by default, cutting replies off
+  defaultOptions: { modelSettings: { maxOutputTokens: 2048 } },
   // in this order: secrets are gone before the next check reads the message
   inputProcessors: [piiDetector, promptInjectionDetector],
+  // live scoring, in development only: the judge is one more LLM call per reply
+  scorers:
+    (process.env.NODE_ENV ?? 'development') === 'development'
+      ? {
+          followsRules: {
+            scorer: followsRules,
+            sampling: { type: 'ratio', rate: 1 },
+          },
+          noInventedPrice: {
+            scorer: noInventedPrice,
+            sampling: { type: 'ratio', rate: 1 },
+          },
+        }
+      : {},
   memory: new Memory({ options: { lastMessages: 10 } }),
 });

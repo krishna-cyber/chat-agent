@@ -54,6 +54,8 @@ export const promptInjectionDetector = new PromptInjectionDetector({
   errorStrategy: 'warn',
   includeScores: true,
   providerOptions: {
-    openrouter: { reasoning: { effort: 'low' } },
+    // without max_tokens OpenRouter reserves credit for 65536 output tokens,
+    // and refuses the call when the balance is below that
+    openrouter: { reasoning: { effort: 'low' }, max_tokens: 4096 },
   },
 });

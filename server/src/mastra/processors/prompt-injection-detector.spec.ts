@@ -64,6 +64,7 @@ describe('promptInjectionDetector', () => {
     const body = JSON.parse(String(fetch.mock.calls[0][1]?.body));
     expect(body.model).toBe('openai/gpt-oss-safeguard-20b');
     expect(body.reasoning).toEqual({ effort: 'low' });
+    expect(body.max_tokens).toBe(4096);
   });
 
   it('lets the message through when the check fails', async () => {
