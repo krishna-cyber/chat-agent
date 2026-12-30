@@ -7,7 +7,11 @@ import { AppModule } from './app.module.js';
 import type { Env } from './env.validation.js';
 
 async function bootstrap() {
-  const app = await NestFactory.create(AppModule, { bufferLogs: true });
+  const app = await NestFactory.create(AppModule, {
+    bufferLogs: true,
+    // keeps req.rawBody: Meta signs the exact bytes of each webhook
+    rawBody: true,
+  });
   app.useLogger(app.get(Logger));
   // puts the thrown error (class + stack) in the request log's `err`
   app.useGlobalInterceptors(new LoggerErrorInterceptor());

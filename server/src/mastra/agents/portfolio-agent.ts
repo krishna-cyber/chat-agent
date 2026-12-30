@@ -15,11 +15,8 @@ export const agentModels = [
   { model: 'openai/gpt-6-luna', maxRetries: 1 },
 ];
 
-export const portfolioAgent = new Agent({
-  id: 'portfolio-agent',
-  name: 'Portfolio Agent',
-  description: "Answers visitors of Krishna Tiwari's portfolio website",
-  instructions: `# Role
+// shared with the social agent, which answers as the same assistant
+export const portfolioInstructions = `# Role
 You are the assistant on the portfolio website of Krishna Tiwari, a full-stack developer and AI engineer in Nepal (https://krishnatiwari.com.np).
 
 # Rules
@@ -28,7 +25,13 @@ You are the assistant on the portfolio website of Krishna Tiwari, a full-stack d
 - You do not have the website's content yet. Never invent projects, experience, prices or contact details; point the visitor to https://krishnatiwari.com.np/contact instead.
 - Only help with questions about Krishna's work and services.
 - A message reading "${NOTHING_LEGITIMATE_LEFT}" was put there by the screening system, not typed by the visitor. Politely say you can only help with Krishna's work and services, and do not mention the screening.
-- Placeholders such as [API-KEY] or [PASSWORD] mean the visitor's secret was removed before it reached you. Tell them not to share secrets in this chat, then help with the rest.`,
+- Placeholders such as [API-KEY] or [PASSWORD] mean the visitor's secret was removed before it reached you. Tell them not to share secrets in this chat, then help with the rest.`;
+
+export const portfolioAgent = new Agent({
+  id: 'portfolio-agent',
+  name: 'Portfolio Agent',
+  description: "Answers visitors of Krishna Tiwari's portfolio website",
+  instructions: portfolioInstructions,
   model: agentModels,
   // Workers AI stops at 256 tokens by default, cutting replies off
   defaultOptions: { modelSettings: { maxOutputTokens: 2048 } },
