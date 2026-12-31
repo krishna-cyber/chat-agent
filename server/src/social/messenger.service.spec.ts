@@ -41,4 +41,23 @@ describe('MessengerService', () => {
       'adapter down',
     );
   });
+
+  it('marks the conversation with the sender as read', async () => {
+    const markAsRead = vi.fn();
+    const encodeThreadId = vi.fn(() => 'messenger:123');
+    adapters = { messenger: { encodeThreadId, markAsRead } };
+
+    await service.markMessageRead('123');
+
+    expect(encodeThreadId).toHaveBeenCalledWith({ recipientId: '123' });
+    expect(markAsRead).toHaveBeenCalledWith('messenger:123', '');
+  });
+
+  it('cannot mark as read while the channel is not configured', async () => {
+    adapters = {};
+
+    await expect(service.markMessageRead('123')).rejects.toThrow(
+      NotFoundException,
+    );
+  });
 });
