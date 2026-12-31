@@ -26,7 +26,7 @@ export const storage = new MastraCompositeStore({
   domains: observabilityEnabled
     ? {
         observability: new DuckDBStore({
-          path: process.env.DUCKDB_PATH ?? 'mastra.duckdb',
+          path: process.env.DUCKDB_PATH || 'mastra.duckdb',
         }).observability,
       }
     : {},

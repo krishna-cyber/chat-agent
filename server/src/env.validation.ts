@@ -25,6 +25,8 @@ export const validationSchema = z.object({
   // conversation memory
   MONGODB_URI: z.string().min(1),
   MONGODB_DB_NAME: z.string().default('chat-agent'),
+  // traces and metrics, development only
+  DUCKDB_PATH: z.string().default('mastra.duckdb'),
   // Cloudflare Workers AI is the agent's first model; OpenAI is the fallback
   CLOUDFLARE_ACCOUNT_ID: z.string().min(1),
   CLOUDFLARE_API_KEY: z.string().min(1),
